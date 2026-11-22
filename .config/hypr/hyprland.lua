@@ -4,11 +4,11 @@
 -----------------------------
 
 
---
--- MONITOR
---
+-- ===
+-- Monitor
+-- ===
 
--- https://wiki.hypr.land/Configuring/Basics/Monitors/
+-- https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -17,9 +17,9 @@ hl.monitor({
 })
 
 
---
--- Programs
---
+-- ===
+-- Variables
+-- ===
 
 local terminal    = "kitty"
 local fileManager = "thunar"
@@ -27,31 +27,31 @@ local menu        = "wofi --show drun"
 local browser     = "librewolf"
 
 
---
+-- ===
 -- Autostart
---
+-- ===
 
--- https://wiki.hypr.land/Configuring/Basics/Autostart/
+-- https://wiki.hypr.land/configuring/core/autostart/
 hl.on("hyprland.start", function ()
    hl.exec_cmd(terminal)
    hl.exec_cmd("waybar & hyprpaper")
 end)
 
 
---
+-- ===
 -- Environment
---
+-- ===
 
--- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
+-- https://wiki.hypr.land/configuring/core/environment-variables/
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 
---
+-- ===
 -- Optics
---
+-- ===
 
--- https://wiki.hypr.land/Configuring/Basics/Variables/
+-- https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
         gaps_in  = 5,
@@ -60,14 +60,14 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 15 },
-          inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 30 },
+            inactive_border = "rgba(595959aa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = true,
 
-        -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
+        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
 
         layout = "master",
@@ -101,7 +101,7 @@ hl.config({
     },
 })
 
--- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
+-- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
@@ -129,14 +129,14 @@ hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
     dwindle = {
         preserve_split = true, -- You probably want this
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
 hl.config({
     master = {
         new_status = "slave",
@@ -144,7 +144,7 @@ hl.config({
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
@@ -152,21 +152,22 @@ hl.config({
 })
 
 
---
+-- ===
 -- Misc
---
+-- ===
 
 hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        bell_sound = "",
     },
 })
 
 
---
+-- ===
 -- Input
---
+-- ===
 
 hl.config({
     input = {
@@ -191,20 +192,20 @@ hl.gesture({
 })
 
 -- Example per-device config
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
+-- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
     name        = "epic-mouse-v1",
     sensitivity = 0,
 })
 
 
---
+-- ===
 -- Keybinds
---
+-- ===
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
--- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+-- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
@@ -218,7 +219,6 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd("systemctl suspend"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -230,13 +230,12 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
--- Example special workspace (scratchpad)
--- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
--- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- Switch to first empty or create new workspace with mainMod + A
+hl.bind(mainMod .. " + A",  hl.dsp.focus({ workspace = "empty" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -261,12 +260,11 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 
---
+-- ===
 -- Workspaces
---
+-- ===
 
--- https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- https://wiki.hypr.land/configuring/core/rules/
 
 -- Example window rules that are useful
 

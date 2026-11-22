@@ -61,6 +61,16 @@
   background: linear-gradient(to top, @fg, transparent, transparent, transparent);
 }
 
+#custom-media:hover {
+  background: linear-gradient(to right, @aqua, transparent);
+  color: @aqua;
+}
+
+#custom-media * {
+  background: linear-gradient(to right, @aqua, transparent);
+  color: @red;
+}
+
 #workspaces > *:first-child {
   margin-left: -1px
 }
@@ -76,6 +86,7 @@
 }
 
 #clock,
+#custom-media,
 #tray,
 #pulseaudio,
 #cpu,
@@ -97,6 +108,7 @@
   border-radius: 0px 0px 8px 8px;
   border-left: 2px solid @fg;
   border-right: 2px solid @fg;
+  padding-right: 18px;
 }
 
 #clock:hover {

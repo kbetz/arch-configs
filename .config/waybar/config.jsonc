@@ -15,8 +15,9 @@
         //"custom/weather"
     ],
     "modules-right": [
-        "tray",
+        "custom/media",
         //"mpd",
+        "tray",
         "pulseaudio",
         //"network",
         "cpu",
@@ -34,6 +35,7 @@
         "all-outputs": true,
         //"warp-on-scroll": false,
         "format": "{name}: {icon}",
+        "cursor": "pointer",
         "format-icons": {
             //"1": "",
             //"2": "",
@@ -93,20 +95,20 @@
             "deactivated": ""
         }
     },
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 10,
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
-    },
     "clock": {
         // "timezone": "America/New_York",
         // "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "tooltip": false,
         "on-click": "pkill -x waycal || waycal --week-start monday",
-        "format": "󰃭 {:%Y-%m-%d | %H:%M} "
+        "format": "󰃭 {:%Y-%m-%d  %H:%M} "
+    },
+    "tray": {
+        "icon-size": 20,
+        "spacing": 10,
+        "show-passive-items": "true",
+        "icons": {
+            "spotify": ""
+        }
     },
     "cpu": {
         "format": "{usage}% ",
@@ -127,24 +129,6 @@
         // "device": "acpi_video1",
         "format": "{percent}% {icon}",
         "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "battery#bat2": {
-        "bat": "BAT2"
     },
     "power-profiles-daemon": {
       "format": "{icon}",
@@ -186,16 +170,11 @@
         "on-click": "pavucontrol"
     },
     "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+        "format": "{text}",
+        "max-length": 100,
+		"tooltip": false,
+        "exec": "$HOME/.config/waybar/scripts/spotifyctl.sh", // Script in resources folder
+        "on-click": "$HOME/.config/waybar/scripts/spotifyctl.sh play_pause"
     },
     "custom/power": {
         "format" : "⏻",
