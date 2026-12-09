@@ -1,3 +1,4 @@
+@define-color fade rgba(208,208,208,0.5);
 @define-color bg rgba(8,8,8,0.5);
 @define-color fg #d0d0d0;
 @define-color orange #d65d0e;
@@ -8,9 +9,12 @@
 @define-color purple #b16286;
 @define-color aqua #689d6a;
 @define-color gray #a89984;
+@define-color dgray #3c3836;
+
 
 #waybar {
-  background: transparent;
+  background: @bg;
+  border-bottom: 6px double @dgray;
 }
 
 #waybar * {
@@ -36,10 +40,10 @@
   border-radius: 0px;
   border-bottom: 0px;
   margin: 0px;
-  padding-top: 7px;
-  padding-bottom: 4px;
+  padding-top: 6px;
+  padding-bottom: 5px;
   padding-left: 14px;
-  padding-right: 19px;
+  padding-right: 18px;
 }
 
 #workspaces button.active {
@@ -48,26 +52,6 @@
 
 #workspaces button.urgent {
   border-bottom-color: @red;
-  color: @red;
-}
-
-#workspaces button:hover,
-#pulseaudio:hover,
-#cpu:hover,
-#memory:hover,
-#power-profiles-daemon:hover,
-#idle_inhibitor:hover,
-#custom-power:hover {
-  background: linear-gradient(to top, @fg, transparent, transparent, transparent);
-}
-
-#custom-media:hover {
-  background: linear-gradient(to right, @aqua, transparent);
-  color: @aqua;
-}
-
-#custom-media * {
-  background: linear-gradient(to right, @aqua, transparent);
   color: @red;
 }
 
@@ -80,15 +64,34 @@
 }
 
 #window {
+  color: @fade;
+  margin-left: 14px;
+  padding-top: 0px;
+  transition: color .5s linear 0s;
+}
+
+#window:hover {
   color: @fg;
-  margin-left: 10px;
-  padding-top: 6px;
+}
+
+#workspaces button:hover,
+box:hover > #custom-media,
+#tray > *:hover,
+#pulseaudio:hover,
+box:hover > #custom-brightness,
+#cpu:hover,
+#memory:hover,
+#power-profiles-daemon:hover,
+#idle_inhibitor:hover,
+box:hover > #custom-power {
+  background: linear-gradient(to top, @fg, transparent, transparent, transparent);
 }
 
 #clock,
 #custom-media,
 #tray,
 #pulseaudio,
+#custom-brightness,
 #cpu,
 #memory,
 #power-profiles-daemon,
@@ -99,20 +102,19 @@
   margin: 0px 5px;
   padding-left: 14px;
   padding-right: 15px;
-  min-width: 40px;
+  min-width: 20px;
 }
 
 #clock {
   color: @fg;
-  background: @bg;
-  border-radius: 0px 0px 8px 8px;
+  /*border-radius: 0px 0px 8px 8px;
   border-left: 2px solid @fg;
-  border-right: 2px solid @fg;
+  border-right: 2px solid @fg;*/
   padding-right: 18px;
 }
 
 #clock:hover {
-  background: linear-gradient(to right, @aqua, @bg, @bg, @bg, @bg, @bg, @bg, @aqua);
+  background: linear-gradient(to top, @purple, transparent, transparent);
 }
 
 #custom-weather {
@@ -122,15 +124,12 @@
 }
 
 #tray {
-  background: linear-gradient(to top, @purple, transparent);
-}
-
-#tray > *:hover {
-  /*cursor: pointer;*/
+  background: linear-gradient(to top, transparent, transparent, @purple, transparent, transparent);
+  padding: 0px;
 }
 
 #tray > * > * {
-  padding: 0px 4px;
+  margin: 0px 12px;
 }
 
 #battery {
@@ -145,16 +144,8 @@
   color: #e78284;
 }
 
-#backlight {
-  color: #e5c890;
-}
-
-#backlight,
-#battery {
-  border-radius: 0;
-}
-
-#pulseaudio {
+#pulseaudio,
+#custom-brightness {
   color: @gray;
 }
 
@@ -167,10 +158,7 @@
   color: @green;
 }
 
-#idle_inhibitor {
-  color: @orange;
-}
-
+#idle_inhibitor,
 #custom-power {
   color: @orange;
 }

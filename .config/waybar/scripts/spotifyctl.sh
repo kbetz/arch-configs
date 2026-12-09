@@ -16,9 +16,8 @@ play_pause() {
 }
 
 song_title() {
-  artist=$($SPCTL metadata artist 2> /dev/null)
-  title=$($SPCTL metadata title 2> /dev/null)
-  echo "$artist - $title"
+  title=$($SPCTL metadata --format='{{ artist }} - {{ title }}' 2> /dev/null)
+  echo "$title"
 }
 
 main() {
