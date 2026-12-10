@@ -21,7 +21,7 @@ hl.monitor({
 -- Variables
 -- ===
 
-local terminal    = "kitty"
+local terminal    = "kitty --hold fastfetch"
 local fileManager = "thunar"
 local menu        = "wofi --show drun"
 local browser     = "librewolf"
